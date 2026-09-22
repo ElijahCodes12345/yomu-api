@@ -393,6 +393,8 @@ const getChapters = async (mangaId, language = 'en', page = 1) => {
                 number: `${ch.number || ''}`,
                 title: ch.name || `Chapter ${ch.number}`,
                 language: ch.language || lang,
+                type: ch.type || null,
+                verified: ch.type === 'official',
                 releaseDate: ch.createdAt ? new Date(ch.createdAt * 1000).toISOString() : null
             }));
         }
@@ -408,6 +410,8 @@ const getChapters = async (mangaId, language = 'en', page = 1) => {
             number: `${ch.number || ''}`,
             title: ch.name || `Chapter ${ch.number}`,
             language: ch.language || lang,
+            type: ch.type || null,
+            verified: ch.type === 'official',
             releaseDate: ch.createdAt ? new Date(ch.createdAt * 1000).toISOString() : null
         }));
 
